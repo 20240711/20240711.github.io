@@ -142,7 +142,7 @@ footer{margin-top:30px;font-size:.75rem;color:rgba(255,255,255,.4);letter-spacin
 </main>
 </div>
 <script>
-const C={p:[{n:'石林',a:'images/1.jpg'},{n:'葉承翰',a:'images/2.jpg'}],meet:[2024,6,27],love:[2024,7,11],q:['爱是永恒的，时间只是它的见证者。','遇见你，是我所有故事的开始。','我喜欢的样子你都有，你有的样子我都喜欢。','想和你一起，把平凡的日子过成诗。','世间万物，唯你是我心之所向。','晚风很温柔，但不及你。','我想把世界上最好的都给你，却发现最好的就是你。','春风十里，不如你。','余生很长，请多指教。','你是我藏在心里的甜，也是我说不出口的喜欢。','往后的日子，一起慢慢走。','有你在的地方，就是我想去的远方。']};
+const C={p:[{n:'石林',a:'images/3.jpg'},{n:'葉承翰',a:'images/2.jpg'}],meet:[2024,6,27],love:[2024,7,11],q:['爱是永恒的，时间只是它的见证者。','遇见你，是我所有故事的开始。','我喜欢的样子你都有，你有的样子我都喜欢。','想和你一起，把平凡的日子过成诗。','世间万物，唯你是我心之所向。','晚风很温柔，但不及你。','我想把世界上最好的都给你，却发现最好的就是你。','春风十里，不如你。','余生很长，请多指教。','你是我藏在心里的甜，也是我说不出口的喜欢。','往后的日子，一起慢慢走。','有你在的地方，就是我想去的远方。']};
 const TZ=288e5,D=864e5,$=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),fm=v=>v.toLocaleString('zh-CN'),mk=([y,m,d])=>Date.UTC(y,m-1,d),L=mk(C.love),M=mk(C.meet),sod=b=>Math.floor(b/D)*D,db=(a,b)=>Math.round((sod(b)-sod(a))/D),gy=b=>new Date(b).getUTCFullYear(),gm=b=>new Date(b).getUTCMonth(),gd=b=>new Date(b).getUTCDate(),fd=b=>`${gy(b)}.${pad(gm(b)+1)}.${pad(gd(b))}`,dim=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate(),add=(b,n)=>b+n*D,anv=y=>Date.UTC(y,gm(L),Math.min(gd(L),dim(y,gm(L)))),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SP={520:'我爱你',1314:'一生一世',3344:'生生世世',5200:'我爱你',9999:'长长久久'};
 let baseU=Date.now(),baseP=performance.now(),baseD=baseU,synced=false,syncing=false,allEv=[],exp=false;
