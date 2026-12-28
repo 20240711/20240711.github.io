@@ -2,502 +2,548 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
     <meta name="msapplication-tap-highlight" content="no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" href="images/heart.ico" type="image/x-icon">
+    <meta name="theme-color" content="#ffafbd">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
     <title>我们的恋爱时光记录</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --pink: #ff6b8b;
+            --pink-light: #ff8e9e;
+            --peach: #ffc3a0;
+            --gold: #ffd166;
+            --text: #5a3a44;
         }
-        
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
         body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
             background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            background-attachment: fixed;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
-            color: #333;
-            overflow: hidden;
-            position: relative;
+            padding: 24px 16px;
+            color: var(--text);
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-tap-highlight-color: transparent;
         }
-        
         .container {
-            background-color: rgba(255, 255, 255, 0.98);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            padding: 40px 30px;
-            width: 100%;
-            max-width: 600px; /* 增加容器宽度 */
-            text-align: center;
             position: relative;
-            overflow: hidden;
             z-index: 10;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 30px 32px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(214, 80, 110, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            overflow: hidden;
+            animation: fadeUp .8s ease both;
         }
-        
-        .container::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 100px;
-            height: 100px;
-            background: #ff6b8b;
-            border-radius: 50%;
-            opacity: 0.3;
-        }
-        
+        .container::before,
         .container::after {
             content: '';
             position: absolute;
-            bottom: -50px;
-            left: -50px;
-            width: 150px;
-            height: 150px;
-            background: #ffd166;
             border-radius: 50%;
-            opacity: 0.3;
+            opacity: .28;
+            pointer-events: none;
         }
-        
+        .container::before { top: -50px; right: -50px; width: 120px; height: 120px; background: var(--pink); }
+        .container::after { bottom: -60px; left: -60px; width: 160px; height: 160px; background: var(--gold); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: none; }
+        }
+
         h1 {
-            color: #ff6b8b;
-            margin-bottom: 10px;
-            font-size: 2.2rem;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            color: var(--pink);
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
         }
-        
         .subtitle {
-            color: #ff6b8b;
-            margin-bottom: 30px;
-            font-size: 1rem;
-            font-weight: 500;
+            color: var(--pink);
+            opacity: .85;
+            font-size: .95rem;
+            margin-bottom: 28px;
         }
-        
+
+        .heart {
+            display: inline-block;
+            color: var(--pink);
+            animation: heartbeat 1.3s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
         .avatar-section {
-            margin-bottom: 25px;
             display: flex;
             justify-content: center;
-            gap: 20px;
-        }
-        
-        .avatar-container {
-            display: flex;
-            flex-direction: column;
             align-items: center;
+            gap: 18px;
+            margin-bottom: 26px;
         }
-        
+        .person { display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .avatar {
-            width: 80px;
-            height: 80px;
+            width: 84px;
+            height: 84px;
             border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #ff6b8b;
-            margin-bottom: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 3px var(--pink), 0 8px 20px rgba(255, 107, 139, .3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fff;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
         }
-        
-        .avatar-label {
-            font-size: 0.9rem;
-            color: #ff6b8b;
-            font-weight: 500;
-        }
-        
+        .person:nth-child(3) .avatar { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .avatar-label { font-size: .95rem; color: var(--pink); font-weight: 600; }
+        .link-heart { font-size: 1.8rem; margin-bottom: 30px; }
         .real-time-container {
-            background: linear-gradient(135deg, #ff8e9e, #ff6b8b);
-            color: white;
-            padding: 25px 20px;
-            border-radius: 15px;
-            margin: 20px 0;
-            box-shadow: 0 8px 25px rgba(255, 107, 139, 0.4);
             position: relative;
-            overflow: hidden;
+            padding: 24px 20px;
+            border-radius: 18px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--pink-light), var(--pink));
+            box-shadow: 0 10px 28px rgba(255, 107, 139, .4);
         }
-        
-        .real-time-container::before {
-            content: '';
-            position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
-            background: linear-gradient(45deg, #ff6b8b, #ff8e9e, #ffafbd, #ffc3a0);
-            z-index: -1;
-            border-radius: 20px;
-            opacity: 0.7;
-            filter: blur(15px);
+        .real-time-title { font-size: 1.05rem; opacity: .95; margin-bottom: 8px; }
+        .rt-days {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, .15);
         }
-        
-        .real-time-title {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            font-weight: 500;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        .rt-days small { font-size: 1.2rem; font-weight: 500; margin-left: 4px; }
+        .rt-clock {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 14px 0 12px;
         }
-        
-        .real-time-clock {
-            font-size: 1.8rem;
-            font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-            line-height: 1.4;
+        .rt-unit {
+            min-width: 64px;
+            padding: 8px 6px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .2);
         }
-        
-        .real-time-days {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            font-style: italic;
+        .rt-unit b {
+            display: block;
+            font-size: 1.6rem;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
         }
-        
+        .rt-unit span { font-size: .75rem; opacity: .9; }
+        .real-time-days { font-size: .95rem; opacity: .92; font-style: italic; }
         .results-container {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 15px;
-            margin-top: 20px;
+            margin-top: 18px;
         }
-        
         .result {
-            background: linear-gradient(135deg, #ff6b8b, #ff8e9e);
-            color: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
-            transition: transform 0.3s;
-            flex: 1;
-            min-width: 250px; /* 增加卡片最小宽度 */
-            min-height: 180px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            padding: 20px 14px;
+            border-radius: 16px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--pink), var(--pink-light));
+            box-shadow: 0 6px 16px rgba(255, 107, 139, .3);
+            transition: transform .3s;
         }
-        
-        .result:hover {
-            transform: translateY(-5px);
-        }
-        
+        .result.meet { background: linear-gradient(135deg, #ff9a76, #ffb88c); box-shadow: 0 6px 16px rgba(255, 154, 118, .3); }
+        .result:hover { transform: translateY(-4px); }
+        .result-label { font-size: .95rem; opacity: .95; }
         .days {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin: 10px 0;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin: 6px 0;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .12);
         }
-        
-        .message {
-            font-size: 1rem;
+        .days small { font-size: 1rem; font-weight: 500; margin-left: 2px; }
+        .message { font-size: .9rem; opacity: .95; }
+        .milestones {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+        .milestone {
+            padding: 16px 14px;
+            border-radius: 16px;
+            text-align: left;
+            background: rgba(255, 107, 139, .08);
+            border: 1px solid rgba(255, 107, 139, .25);
+        }
+        .milestone-title { font-size: .85rem; color: var(--pink); margin-bottom: 4px; }
+        .milestone-main { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+        .milestone-main em { font-style: normal; color: var(--pink); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+        .milestone-sub { font-size: .8rem; color: #a07a85; margin-top: 2px; }
+        .progress {
+            height: 6px;
             margin-top: 10px;
-            white-space: nowrap; /* 防止文字换行 */
+            border-radius: 3px;
+            background: rgba(255, 107, 139, .15);
             overflow: hidden;
-            text-overflow: ellipsis;
         }
-        
-        .heart {
-            color: #ff6b8b;
-            font-size: 1.5rem;
-            animation: heartbeat 1.5s infinite;
-            display: inline-block;
-        }
-        
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-        
-        .quote {
-            margin-top: 25px;
-            font-style: italic;
-            color: #ff6b8b;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-        
-        .anniversary {
-            margin-top: 15px;
-            padding: 15px;
-            background-color: rgba(255, 107, 139, 0.15);
-            border-radius: 15px;
-            font-size: 0.9rem;
-            border: 1px solid rgba(255, 107, 139, 0.3);
-            color: #ff6b8b;
-        }
-        
-        @media (max-width: 600px) {
-            .container {
-                padding: 25px 20px;
-                max-width: 95%;
-            }
-            
-            h1 {
-                font-size: 1.8rem;
-            }
-            
-            .days {
-                font-size: 2rem;
-            }
-            
-            .real-time-clock {
-                font-size: 1.5rem;
-            }
-            
-            .results-container {
-                flex-direction: column;
-            }
-            
-            .result {
-                min-width: auto; /* 移动端恢复自动宽度 */
-            }
-            
-            .message {
-                white-space: normal; /* 移动端允许换行 */
-            }
-        }
-        
-        /* 动态爱心背景样式 */
-        .floating-hearts {
-            position: absolute;
-            width: 100%;
+        .progress i {
+            display: block;
             height: 100%;
-            top: 0;
-            left: 0;
+            width: 0;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--pink-light), var(--pink));
+            transition: width 1s ease;
+        }
+        .anniversary {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 16px;
+            font-size: .92rem;
+            line-height: 1.8;
+            color: var(--pink);
+            background: rgba(255, 107, 139, .1);
+            border: 1px dashed rgba(255, 107, 139, .4);
+        }
+        .anniversary strong { color: var(--text); font-weight: 600; }
+        .quote {
+            margin-top: 22px;
+            min-height: 3em;
+            font-style: italic;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: var(--pink);
+            cursor: pointer;
+            user-select: none;
+            transition: opacity .4s;
+        }
+        .quote.fade { opacity: 0; }
+        .quote-tip { font-size: .72rem; color: #c9a0ab; margin-top: 4px; }
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
             pointer-events: none;
+            overflow: hidden;
             z-index: 1;
         }
-        
         .heart-shape {
             position: absolute;
-            font-size: 20px;
+            bottom: -40px;
             opacity: 0;
-            animation: float 15s infinite linear;
-            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+            text-shadow: 0 0 6px rgba(255, 255, 255, .6);
+            animation: float linear infinite;
+            will-change: transform, opacity;
         }
-        
         @keyframes float {
-            0% {
-                transform: translateY(100vh) translateX(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.7;
-            }
-            90% {
-                opacity: 0.7;
-            }
-            100% {
-                transform: translateY(-100px) translateX(calc(var(--sway) * 100px));
-                opacity: 0;
-            }
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: .75; }
+            90% { opacity: .75; }
+            100% { transform: translate(calc(var(--sway) * 80px), calc(-100vh - 80px)) rotate(calc(var(--sway) * 60deg)); opacity: 0; }
+        }
+        .burst-heart {
+            position: fixed;
+            z-index: 100;
+            pointer-events: none;
+            color: var(--pink);
+            animation: burst 1s ease-out forwards;
+        }
+        @keyframes burst {
+            0% { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2); opacity: 0; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 30px 18px 26px; border-radius: 20px; }
+            h1 { font-size: 1.6rem; }
+            .avatar { width: 70px; height: 70px; font-size: 1.6rem; }
+            .rt-days { font-size: 2.6rem; }
+            .rt-unit { min-width: 56px; }
+            .rt-unit b { font-size: 1.35rem; }
+            .days { font-size: 2.1rem; }
+        }
+        @media (max-width: 400px) {
+            .results-container, .milestones { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .floating-hearts { display: none; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>我们的恋爱时光记录</h1>
         <p class="subtitle">记录我们的甜蜜时光 <span class="heart">♥</span></p>
-        
-        <!-- 头像显示区域 -->
         <div class="avatar-section">
-            <div class="avatar-container">
-                <img id="avatar1" class="avatar" src="images/1.jpg" alt="头像1">
-                <span class="avatar-label">石林</span>
+            <div class="person">
+                <div class="avatar" id="avatar1"></div>
+                <span class="avatar-label" id="name1"></span>
             </div>
-            <div class="avatar-container">
-                <img id="avatar2" class="avatar" src="images/2.jpg" alt="头像2">
-                <span class="avatar-label">葉承翰</span>
+            <span class="heart link-heart">♥</span>
+            <div class="person">
+                <div class="avatar" id="avatar2"></div>
+                <span class="avatar-label" id="name2"></span>
             </div>
         </div>
-        
-        <!-- 实时计时器 -->
-        <div class="real-time-container">
+        <section class="real-time-container">
             <div class="real-time-title">我们在一起已经</div>
-            <div class="real-time-clock" id="real-time-clock">0天0小时0分钟0秒</div>
+            <div class="rt-days"><span id="rt-days">0</span><small>天</small></div>
+            <div class="rt-clock">
+                <div class="rt-unit"><b id="rt-h">00</b><span>小时</span></div>
+                <div class="rt-unit"><b id="rt-m">00</b><span>分钟</span></div>
+                <div class="rt-unit"><b id="rt-s">00</b><span>秒</span></div>
+            </div>
             <div class="real-time-days" id="real-time-days">每一秒都充满爱意</div>
-        </div>
-        
+        </section>
+
+        <!-- 天数卡片 -->
         <div class="results-container">
             <div class="result">
-                <p>恋爱天数</p>
-                <div class="days" id="love-days-count">0</div>
+                <p class="result-label">恋爱天数</p>
+                <div class="days"><span id="love-days-count">0</span><small>天</small></div>
                 <p class="message" id="love-message">计算中...</p>
             </div>
-            
-            <div class="result">
-                <p>相识天数</p>
-                <div class="days" id="meet-days-count">0</div>
+            <div class="result meet">
+                <p class="result-label">相识天数</p>
+                <div class="days"><span id="meet-days-count">0</span><small>天</small></div>
                 <p class="message" id="meet-message">计算中...</p>
             </div>
         </div>
-        
-        <div class="anniversary">
-            <p>我们的纪念日：</p>
-            <p>相识: <span id="meet-date-display">2024年6月27日</span></p>
-            <p>恋爱: <span id="love-date-display">2024年7月11日</span></p>
+        <div class="milestones">
+            <div class="milestone">
+                <div class="milestone-title">🎂 下一个恋爱周年</div>
+                <div class="milestone-main" id="anniv-main">-</div>
+                <div class="milestone-sub" id="anniv-sub">-</div>
+                <div class="progress"><i id="anniv-bar"></i></div>
+            </div>
+            <div class="milestone">
+                <div class="milestone-title">💯 下一个整百天</div>
+                <div class="milestone-main" id="hundred-main">-</div>
+                <div class="milestone-sub" id="hundred-sub">-</div>
+                <div class="progress"><i id="hundred-bar"></i></div>
+            </div>
         </div>
-        
+        <div class="anniversary">
+            <p>我们的纪念日</p>
+            <p>相识：<strong id="meet-date-display"></strong></p>
+            <p>恋爱：<strong id="love-date-display"></strong></p>
+        </div>
         <p class="quote" id="quote">爱是永恒的，时间只是它的见证者。</p>
-    </div>
-
-    <!-- 动态爱心背景容器 -->
-    <div class="floating-hearts" id="floating-hearts"></div>
-
+        <p class="quote-tip">（点击情话可以切换哦）</p>
+    </main>
+    <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
     <script>
-        // 创建动态爱心背景 - 增加爱心数量
-        function createFloatingHearts() {
-            const container = document.getElementById('floating-hearts');
-            const heartCount = 100; // 增加爱心数量到100个
-            
-            // 淡淡的五颜六色
-            const colors = [
-                'rgba(255, 182, 193, 0.6)', // 浅粉色
-                'rgba(255, 160, 122, 0.6)', // 浅橙色
-                'rgba(221, 160, 221, 0.6)', // 浅紫色
-                'rgba(152, 251, 152, 0.6)', // 浅绿色
-                'rgba(135, 206, 250, 0.6)', // 浅蓝色
-                'rgba(255, 215, 0, 0.6)'    // 浅金色
-            ];
-            
-            // 爱心符号
-            const heartSymbols = ['♥', '❤', '💖', '💗', '💓', '💕'];
-            
-            for (let i = 0; i < heartCount; i++) {
-                const heart = document.createElement('div');
-                heart.className = 'heart-shape';
-                
-                // 随机选择爱心符号和颜色
-                const symbolIndex = Math.floor(Math.random() * heartSymbols.length);
-                const colorIndex = Math.floor(Math.random() * colors.length);
-                
-                heart.innerHTML = heartSymbols[symbolIndex];
-                heart.style.color = colors[colorIndex];
-                
-                // 随机位置和大小
-                const size = Math.random() * 20 + 10; // 10-30px，增加大小范围
-                const left = Math.random() * 100;
-                const delay = Math.random() * 15;
-                const duration = Math.random() * 10 + 10; // 调整动画持续时间
-                const sway = Math.random() * 2 - 1; // 随机左右晃动方向
-                
-                heart.style.fontSize = `${size}px`;
-                heart.style.left = `${left}%`;
-                heart.style.animationDelay = `${delay}s`;
-                heart.style.animationDuration = `${duration}s`;
-                heart.style.setProperty('--sway', sway);
-                
-                container.appendChild(heart);
+        const CONFIG = {
+            people: [
+                { name: '石林',   avatar: 'images/1.jpg' },
+                { name: '葉承翰', avatar: 'images/2.jpg' }
+            ],
+            meetDate: [2024, 6, 27],
+            loveDate: [2024, 7, 11],
+            heartCount: 26,
+            quotes: [
+                '爱是永恒的，时间只是它的见证者。',
+                '遇见你，是我所有故事的开始。',
+                '我喜欢的样子你都有，你有的样子我都喜欢。',
+                '想和你一起，把平凡的日子过成诗。',
+                '世间万物，唯你是我心之所向。',
+                '晚风很温柔，但不及你。',
+                '我想把世界上最好的都给你，却发现最好的就是你。',
+                '春风十里，不如你。',
+                '余生很长，请多指教。',
+                '你是我藏在心里的甜，也是我说不出口的喜欢。',
+                '往后的日子，一起慢慢走。',
+                '有你在的地方，就是我想去的远方。'
+            ]
+        };
+        const DAY_MS = 24 * 60 * 60 * 1000;
+        const $ = id => document.getElementById(id);
+        const pad = n => String(n).padStart(2, '0');
+        const toDate = ([y, m, d]) => new Date(y, m - 1, d, 0, 0, 0, 0);
+        const LOVE_START = toDate(CONFIG.loveDate);
+        const MEET_START = toDate(CONFIG.meetDate);
+        const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const daysBetween = (a, b) => Math.round((startOfDay(b) - startOfDay(a)) / DAY_MS);
+        const formatDate = d => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+        const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+        function ymdDiff(start, end) {
+            let y = end.getFullYear() - start.getFullYear();
+            let m = end.getMonth() - start.getMonth();
+            let d = end.getDate() - start.getDate();
+            if (d < 0) {
+                m--;
+                const pm = end.getMonth() - 1;
+                d += daysInMonth(pm < 0 ? end.getFullYear() - 1 : end.getFullYear(), (pm + 12) % 12);
             }
+            if (m < 0) { y--; m += 12; }
+            return { y, m, d };
         }
-        
-        // 计算天数
-        function calculateDays() {
-            // 固定日期 - 恋爱开始日期
-            const startDate = new Date('2024-07-11');
-            // 固定日期 - 相识日期
-            const meetDate = new Date('2024-06-27');
-            const today = new Date();
-            
-            // 设置时间为同一天，避免时间差影响
-            startDate.setHours(0, 0, 0, 0);
-            meetDate.setHours(0, 0, 0, 0);
-            today.setHours(0, 0, 0, 0);
-            
-            // 计算恋爱天数
-            const loveTimeDiff = today.getTime() - startDate.getTime();
-            const loveDaysDiff = Math.floor(loveTimeDiff / (1000 * 3600 * 24));
-            
-            // 计算相识天数
-            const meetTimeDiff = today.getTime() - meetDate.getTime();
-            const meetDaysDiff = Math.floor(meetTimeDiff / (1000 * 3600 * 24));
-            
-            // 更新显示
-            document.getElementById('love-days-count').textContent = loveDaysDiff;
-            document.getElementById('meet-days-count').textContent = meetDaysDiff;
-            
-            // 更新纪念日显示
-            document.getElementById('meet-date-display').textContent = formatDate(meetDate);
-            document.getElementById('love-date-display').textContent = formatDate(startDate);
-            
-            // 根据天数显示不同消息
-            updateMessage(loveDaysDiff, document.getElementById('love-message'), '恋爱');
-            updateMessage(meetDaysDiff, document.getElementById('meet-message'), '相识');
+        function durationText(start, now, type) {
+            const days = daysBetween(start, now);
+            if (days < 0) return `距离${type}还有${-days}天`;
+            if (days === 0) return `今天是${type}的第一天！`;
+            const { y, m, d } = ymdDiff(start, now);
+            if (y > 0 && m === 0 && d === 0) return `今天是${type}${y}周年纪念日 🎉`;
+            let s = '';
+            if (y) s += `${y}年`;
+            if (m) s += `${m}个月`;
+            if (d) s += `${d}天`;
+            return `我们已经${type}${s}啦`;
         }
-        
-        // 格式化日期显示
-        function formatDate(date) {
-            const year = date.getFullYear();
-            const month = date.getMonth() + 1;
-            const day = date.getDate();
-            return `${year}年${month}月${day}日`;
+        function renderAvatars() {
+            CONFIG.people.forEach((p, i) => {
+                const box = $(`avatar${i + 1}`);
+                $(`name${i + 1}`).textContent = p.name;
+                const fallback = () => { box.textContent = p.name.charAt(0); };
+                if (p.avatar) {
+                    const img = new Image();
+                    img.alt = p.name;
+                    img.onerror = fallback;
+                    img.src = p.avatar;
+                    box.appendChild(img);
+                } else {
+                    fallback();
+                }
+            });
         }
-        
-        // 更新消息显示
-        function updateMessage(daysDiff, messageElement, type) {
-            if (daysDiff === 0) {
-                messageElement.textContent = `今天是${type}的第一天！`;
-            } else if (daysDiff === 1) {
-                messageElement.textContent = `我们已经${type}1天了！`;
-            } else if (daysDiff < 30) {
-                messageElement.textContent = `我们已经${type}${daysDiff}天了！`;
-            } else if (daysDiff < 365) {
-                const months = Math.floor(daysDiff / 30);
-                messageElement.textContent = `我们已经${type}${months}个月了！`;
+        function renderDaily(now) {
+            const loveDays = daysBetween(LOVE_START, now);
+            const meetDays = daysBetween(MEET_START, now);
+            $('love-days-count').textContent = Math.max(loveDays, 0);
+            $('meet-days-count').textContent = Math.max(meetDays, 0);
+            $('love-message').textContent = durationText(LOVE_START, now, '恋爱');
+            $('meet-message').textContent = durationText(MEET_START, now, '相识');
+            $('love-date-display').textContent = formatDate(LOVE_START);
+            $('meet-date-display').textContent = formatDate(MEET_START);
+            const today = startOfDay(now);
+            let year = today.getFullYear();
+            const annivOf = y => new Date(y, LOVE_START.getMonth(),
+                Math.min(LOVE_START.getDate(), daysInMonth(y, LOVE_START.getMonth())));
+            if (annivOf(year) < today) year++;
+            year = Math.max(year, LOVE_START.getFullYear() + 1);
+            const next = annivOf(year);
+            const prev = annivOf(year - 1);
+            const nth = year - LOVE_START.getFullYear();
+            const leftA = daysBetween(today, next);
+            if (leftA === 0) {
+                $('anniv-main').innerHTML = `今天就是 <em>${nth}</em> 周年 🎉`;
             } else {
-                const years = Math.floor(daysDiff / 365);
-                const remainingDays = daysDiff % 365;
-                messageElement.textContent = `我们已经${type}${years}年${remainingDays}天了！`;
+                $('anniv-main').innerHTML = `还有 <em>${leftA}</em> 天`;
+            }
+            $('anniv-sub').textContent = `${nth}周年 · ${formatDate(next)}`;
+            const spanA = daysBetween(prev, next) || 1;
+            $('anniv-bar').style.width = `${Math.min(100, (1 - leftA / spanA) * 100)}%`;
+            if (loveDays > 0 && loveDays % 100 === 0) {
+                $('hundred-main').innerHTML = `今天是第 <em>${loveDays}</em> 天 🎉`;
+                $('hundred-sub').textContent = '整百天快乐！';
+                $('hundred-bar').style.width = '100%';
+            } else {
+                const target = Math.max(100, Math.ceil(loveDays / 100) * 100);
+                const leftH = target - loveDays;
+                const date = new Date(LOVE_START.getFullYear(), LOVE_START.getMonth(), LOVE_START.getDate() + target);
+                $('hundred-main').innerHTML = `还有 <em>${leftH}</em> 天`;
+                $('hundred-sub').textContent = `第${target}天 · ${formatDate(date)}`;
+                $('hundred-bar').style.width = `${Math.max(0, (100 - leftH) / 100 * 100)}%`;
             }
         }
-        
-        // 实时计时器函数 - 修改为中文格式
-        function updateRealTime() {
-            const startDate = new Date('2024-07-11');
+        let lastDayKey = '';
+        function tick() {
             const now = new Date();
-            
-            // 计算总毫秒数
-            const diffMs = now - startDate;
-            
-            // 计算天数
-            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-            
-            // 计算剩余的小时、分钟和秒
-            const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
-            
-            // 更新显示 - 使用中文格式
-            document.getElementById('real-time-clock').textContent = 
-                `${days}天${hours}小时${minutes}分钟${seconds}秒`;
-            
-            // 根据天数更新提示语
-            const daysText = document.getElementById('real-time-days');
-            if (days < 7) {
-                daysText.textContent = "我们的爱刚刚开始，每一天都是新的惊喜";
-            } else if (days < 30) {
-                daysText.textContent = "我们的爱正在成长，每一刻都值得珍惜";
-            } else if (days < 100) {
-                daysText.textContent = "我们的爱越来越深，每一秒都充满甜蜜";
-            } else {
-                daysText.textContent = "我们的爱坚定不移，每一瞬都是永恒";
+            const diff = Math.max(0, now - LOVE_START);
+            const days = daysBetween(LOVE_START, now);
+            const msToday = now - startOfDay(now);
+            $('rt-days').textContent = Math.max(days, 0);
+            $('rt-h').textContent = pad(Math.floor(msToday / 3600000));
+            $('rt-m').textContent = pad(Math.floor(msToday % 3600000 / 60000));
+            $('rt-s').textContent = pad(Math.floor(msToday % 60000 / 1000));
+            const key = now.toDateString();
+            if (key !== lastDayKey) {
+                lastDayKey = key;
+                renderDaily(now);
+                const tip = days < 7 ? '我们的爱刚刚开始，每一天都是新的惊喜'
+                    : days < 30 ? '我们的爱正在成长，每一刻都值得珍惜'
+                    : days < 100 ? '我们的爱越来越深，每一秒都充满甜蜜'
+                    : days < 365 ? '我们的爱坚定不移，每一瞬都是永恒'
+                    : '岁岁年年，朝朝暮暮，余生都是你';
+                $('real-time-days').textContent = diff === 0 ? '我们的故事即将开始' : tip;
             }
         }
-        
-        // 初始化
-        document.addEventListener('DOMContentLoaded', function() {
+        let quoteIdx = 0;
+        function nextQuote() {
+            const el = $('quote');
+            el.classList.add('fade');
+            setTimeout(() => {
+                let i;
+                do { i = Math.floor(Math.random() * CONFIG.quotes.length); }
+                while (CONFIG.quotes.length > 1 && i === quoteIdx);
+                quoteIdx = i;
+                el.textContent = CONFIG.quotes[i];
+                el.classList.remove('fade');
+            }, 400);
+        }
+        function createFloatingHearts() {
+            const container = $('floating-hearts');
+            const colors = ['#ffb6c1', '#ffa07a', '#dda0dd', '#98fb98', '#87cefa', '#ffd700', '#ff8fab'];
+            const symbols = ['♥', '♡', '❤︎'];
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < CONFIG.heartCount; i++) {
+                const h = document.createElement('span');
+                h.className = 'heart-shape';
+                h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                h.style.color = colors[Math.floor(Math.random() * colors.length)];
+                h.style.fontSize = `${Math.random() * 18 + 12}px`;
+                h.style.left = `${Math.random() * 100}%`;
+                h.style.animationDuration = `${Math.random() * 10 + 12}s`;
+                h.style.animationDelay = `${-Math.random() * 20}s`; // 负延迟：打开页面就已经满屏飘
+                h.style.setProperty('--sway', (Math.random() * 2 - 1).toFixed(2));
+                frag.appendChild(h);
+            }
+            container.appendChild(frag);
+        }
+        function burstHearts(e) {
+            const symbols = ['♥', '💕', '💗', '💖'];
+            for (let i = 0; i < 6; i++) {
+                const h = document.createElement('span');
+                h.className = 'burst-heart';
+                h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 40 + Math.random() * 50;
+                h.style.left = `${e.clientX}px`;
+                h.style.top = `${e.clientY}px`;
+                h.style.fontSize = `${14 + Math.random() * 12}px`;
+                h.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                h.style.setProperty('--dy', `${Math.sin(angle) * dist - 30}px`);
+                document.body.appendChild(h);
+                h.addEventListener('animationend', () => h.remove());
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAvatars();
             createFloatingHearts();
-            calculateDays();
-            updateRealTime(); // 立即执行一次
-            
-            // 每秒更新实时计时器
-            setInterval(updateRealTime, 1000);
-            
-            // 每天更新一次天数
-            setInterval(calculateDays, 24 * 60 * 60 * 1000);
+            tick();
+            setInterval(tick, 1000);
+            $('quote').addEventListener('click', e => { e.stopPropagation(); nextQuote(); burstHearts(e); });
+            document.addEventListener('click', burstHearts);
         });
     </script>
 </body>
