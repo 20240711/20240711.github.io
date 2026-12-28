@@ -23,14 +23,14 @@ body{font-family:'PingFang SC','Microsoft YaHei','Hiragino Sans GB','Segoe UI',s
 .au i:nth-child(3){width:38vmax;height:38vmax;left:20vw;bottom:-18vmax;background:radial-gradient(circle,#ff9a76,transparent 65%);animation-duration:26s}
 @keyframes dr{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 #tw{position:relative;z-index:2;width:100%;max-width:640px;transition:transform .4s ease-out}
-.card{width:100%;padding:46px 34px 34px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:30px;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);opacity:0;transform:translateY(40px) scale(.97)}
+.card{width:100%;padding:44px 34px 34px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:30px;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);opacity:0;transform:translateY(40px) scale(.97)}
 body.open .card{animation:up 1.2s cubic-bezier(.2,.8,.2,1) .3s forwards}
 @keyframes up{to{opacity:1;transform:none}}
-.eb{font-size:.72rem;letter-spacing:.5em;color:var(--t);margin-bottom:12px;padding-left:.5em}
+.eb{font-size:.72rem;letter-spacing:.5em;color:var(--t);margin-bottom:10px;padding-left:.5em}
 .gt{font-size:2.4rem;font-weight:800;letter-spacing:4px;background:linear-gradient(90deg,#ffb3c7,#ff6b9d,#c471f5,#ffd6a5,#ffb3c7);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
 @keyframes sh{to{background-position:300% 0}}
-.sub{margin-top:10px;font-size:.85rem;letter-spacing:.2em;color:var(--t)}
-.cp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:30px 0 8px}
+.sub{margin-top:8px;font-size:.85rem;letter-spacing:.2em;color:var(--t)}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:26px 0 8px}
 .pr{display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:600;font-size:.95rem;letter-spacing:2px}
 .av{position:relative;width:92px;height:92px;border-radius:50%;padding:3px;overflow:hidden;box-shadow:0 0 30px rgba(255,107,157,.35)}
 .av::before{content:'';position:absolute;inset:-50%;background:conic-gradient(var(--p),var(--v),var(--g),var(--p));animation:sp 4s linear infinite}
@@ -55,7 +55,7 @@ body.open .card{animation:up 1.2s cubic-bezier(.2,.8,.2,1) .3s forwards}
 .ymd{margin-top:22px;color:var(--t);font-size:.95rem}
 .ymd strong{font-size:1.1rem;margin-left:4px;background:linear-gradient(90deg,#ffb3c7,#ffd6a5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tip{margin-top:8px;font-size:.85rem;color:rgba(255,255,255,.45);font-style:italic}
-.st{display:flex;align-items:center;gap:14px;margin:42px 0 18px;font-size:.78rem;font-weight:500;letter-spacing:.4em;color:var(--t)}
+.st{display:flex;align-items:center;gap:14px;margin:40px 0 18px;font-size:.78rem;font-weight:500;letter-spacing:.4em;color:var(--t)}
 .st::before,.st::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ti{padding:20px 8px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:transform .3s,background .3s}
@@ -67,24 +67,29 @@ body.open .card{animation:up 1.2s cubic-bezier(.2,.8,.2,1) .3s forwards}
 .rc{position:relative;width:120px;height:120px;margin:0 auto 12px}
 .rc svg{width:100%;height:100%;transform:rotate(-90deg)}
 .rb{fill:none;stroke:rgba(255,255,255,.1);stroke-width:8}
-.rf{fill:none;stroke:url(#g);stroke-width:8;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,107,157,.7))}
+.rf{fill:none;stroke-width:8;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,107,157,.7))}
+#r1{stroke:url(#g1)}
+#r2{stroke:url(#g2)}
 .rt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
 .rt small{font-size:.8rem;font-weight:500;margin-left:2px;color:var(--t)}
 .rg h4{font-size:.95rem;font-weight:600}
 .rg p{font-size:.75rem;color:var(--t);margin-top:4px;letter-spacing:.1em}
 .line{list-style:none;text-align:left;position:relative;padding-left:26px;max-width:420px;margin:0 auto}
 .line::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--p),var(--v),rgba(255,255,255,.1))}
-.line li{position:relative;padding:0 0 22px 14px;opacity:.45}
+.line li{position:relative;padding:0 0 20px 14px;opacity:.48}
 .line li::before{content:'';position:absolute;left:-26px;top:4px;width:12px;height:12px;border-radius:50%;background:#1a0d2a;border:2px solid rgba(255,255,255,.35)}
-.line li.ok,.line li.nx{opacity:1}
+.line li.ok,.line li.up{opacity:1}
 .line li.ok::before{background:var(--p);border-color:#ffd1df;box-shadow:0 0 12px var(--p)}
-.line li.nx::before{border-color:var(--g);background:var(--g);animation:pu 1.6s ease-out infinite}
+.line li.up::before{border-color:var(--g);background:var(--g);animation:pu 1.6s ease-out infinite}
 @keyframes pu{0%{box-shadow:0 0 0 0 rgba(255,214,165,.7)}100%{box-shadow:0 0 0 12px rgba(255,214,165,0)}}
 .line time{font-size:.72rem;color:var(--t);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 .line h4{font-size:1rem;font-weight:600;margin:2px 0}
 .line p{font-size:.8rem;color:rgba(255,255,255,.55)}
-.line li.nx p,.line li.now p{color:var(--g)}
-.qw{margin-top:40px;padding:26px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(255,107,157,.12),rgba(196,113,245,.12));border:1px solid rgba(255,255,255,.12);cursor:pointer;user-select:none}
+.line li.up p,.line li.now p{color:var(--g)}
+.more{margin-top:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--t);font:inherit;font-size:.76rem;letter-spacing:.15em;padding:8px 20px;border-radius:999px;cursor:pointer;transition:all .25s}
+.more:hover{color:#fff;background:rgba(255,107,157,.2);border-color:rgba(255,107,157,.5)}
+.more.hide{display:none}
+.qw{margin-top:36px;padding:26px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(255,107,157,.12),rgba(196,113,245,.12));border:1px solid rgba(255,255,255,.12);cursor:pointer;user-select:none}
 .q{min-height:3.4em;font-size:1.08rem;line-height:1.7;letter-spacing:1px}
 .q::after{content:'';display:inline-block;width:2px;height:1.1em;background:var(--p);margin-left:4px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
 .qh{display:block;margin-top:8px;font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.3em}
@@ -123,36 +128,70 @@ footer{margin-top:30px;font-size:.75rem;color:rgba(255,255,255,.4);letter-spacin
 <p class="ymd">已经相爱<strong id="ymd"></strong></p>
 <p class="tip" id="tip"></p>
 <h3 class="st rv">时光数据</h3>
-<section class="tiles rv"><div class="ti"><b id="md">0</b><span>相识天数</span></div><div class="ti"><b id="wk">0</b><span>相伴周数</span></div><div class="ti"><b id="hr">0</b><span>共度小时</span></div><div class="ti"><b id="bt">0</b><span>同频心跳</span></div></section>
+<section class="tiles rv"><div class="ti"><b id="md">0</b><span>相识天数</span></div><div class="ti"><b id="wk">0</b><span>相伴周数</span></div><div class="ti"><b id="hr">0</b><span>共度小时</span></div><div class="ti"><b id="sc">0</b><span>共度秒数</span></div></section>
 <h3 class="st rv">下一个期待</h3>
 <section class="rings rv">
-<div class="rg"><div class="rc"><svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b9d"/><stop offset="1" stop-color="#c471f5"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="r1" cx="60" cy="60" r="52"/></svg><div class="rt" id="a1">-</div></div><h4 id="a1t">-</h4><p id="a1d">-</p></div>
-<div class="rg"><div class="rc"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="r2" cx="60" cy="60" r="52"/></svg><div class="rt" id="a2">-</div></div><h4 id="a2t">-</h4><p id="a2d">-</p></div>
+<div class="rg"><div class="rc"><svg viewBox="0 0 120 120"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b9d"/><stop offset="1" stop-color="#c471f5"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="r1" cx="60" cy="60" r="52"/></svg><div class="rt" id="a1">-</div></div><h4 id="a1t">-</h4><p id="a1d">-</p></div>
+<div class="rg"><div class="rc"><svg viewBox="0 0 120 120"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b9d"/><stop offset="1" stop-color="#ffd6a5"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="r2" cx="60" cy="60" r="52"/></svg><div class="rt" id="a2">-</div></div><h4 id="a2t">-</h4><p id="a2d">-</p></div>
 </section>
 <h3 class="st rv">我们的足迹</h3>
 <ul class="line rv" id="tl"></ul>
+<button class="more hide" id="more"></button>
 <div class="qw rv" id="qw"><p class="q" id="qt"></p><span class="qh">轻触切换情话</span></div>
 <footer>MADE WITH <span class="hb">❤</span> FOR US</footer>
 </main>
 </div>
 <script>
 const C={p:[{n:'石林',a:'images/1.jpg'},{n:'葉承翰',a:'images/2.jpg'}],meet:[2024,6,27],love:[2024,7,11],q:['爱是永恒的，时间只是它的见证者。','遇见你，是我所有故事的开始。','我喜欢的样子你都有，你有的样子我都喜欢。','想和你一起，把平凡的日子过成诗。','世间万物，唯你是我心之所向。','晚风很温柔，但不及你。','我想把世界上最好的都给你，却发现最好的就是你。','春风十里，不如你。','余生很长，请多指教。','你是我藏在心里的甜，也是我说不出口的喜欢。','往后的日子，一起慢慢走。','有你在的地方，就是我想去的远方。']};
-const D=864e5,$=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),fm=v=>v.toLocaleString('zh-CN'),mk=([y,m,d])=>new Date(y,m-1,d),L=mk(C.love),M=mk(C.meet),sod=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),db=(a,b)=>Math.round((sod(b)-sod(a))/D),fd=d=>`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`,dim=(y,m)=>new Date(y,m+1,0).getDate(),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),anv=y=>new Date(y,L.getMonth(),Math.min(L.getDate(),dim(y,L.getMonth()))),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function ymd(s,e){let y=e.getFullYear()-s.getFullYear(),m=e.getMonth()-s.getMonth(),d=e.getDate()-s.getDate();if(d<0){m--;d+=dim(e.getFullYear(),e.getMonth()-1)}if(m<0){y--;m+=12}return{y,m,d}}
+const TZ=288e5,D=864e5,$=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),fm=v=>v.toLocaleString('zh-CN'),mk=([y,m,d])=>Date.UTC(y,m-1,d),L=mk(C.love),M=mk(C.meet),sod=b=>Math.floor(b/D)*D,db=(a,b)=>Math.round((sod(b)-sod(a))/D),gy=b=>new Date(b).getUTCFullYear(),gm=b=>new Date(b).getUTCMonth(),gd=b=>new Date(b).getUTCDate(),fd=b=>`${gy(b)}.${pad(gm(b)+1)}.${pad(gd(b))}`,dim=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate(),add=(b,n)=>b+n*D,anv=y=>Date.UTC(y,gm(L),Math.min(gd(L),dim(y,gm(L)))),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SP={520:'我爱你',1314:'一生一世',3344:'生生世世',5200:'我爱你',9999:'长长久久'};
+let baseU=Date.now(),baseP=performance.now(),baseD=baseU,synced=false,syncing=false,allEv=[],exp=false;
+const nowU=()=>baseU+(performance.now()-baseP),nowB=()=>nowU()+TZ;
+const SRCS=[
+['https://quan.suning.com/getSysTime.do',d=>{const a=String(d.sysTime2||'').match(/\d+/g);return a&&a.length>=6?Date.UTC(+a[0],a[1]-1,+a[2],+a[3],+a[4],+a[5])-TZ:NaN}],
+['https://api.m.taobao.com/rest/api3.do?api=mtop.common.getTimestamp',d=>Number(d&&d.data&&d.data.t)],
+['https://time.now/developer/api/time?timezone=Asia/Shanghai',d=>Date.parse(d.utc_datetime||d.datetime)||Number(d.unixtime)*1e3],
+['https://www.worldclock.com/?wc_api=time&tz=Asia/Shanghai',d=>Date.parse(d.datetime)||Number(d.unixtime)*1e3],
+['https://gateway.timeapi.world/timezone/Asia/Shanghai',d=>Date.parse(d.datetime)||Number(d.unixtime)*1e3]
+];
+function getOne([u,fn]){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),4500),t0=performance.now();return fetch(u,{cache:'no-store',signal:ac.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{clearTimeout(tm);const ms=fn(d);if(!Number.isFinite(ms)||ms<17e11||ms>41e11)throw 0;return ms+(performance.now()-t0)/2},e=>{clearTimeout(tm);throw e})}
+function firstOk(ps){return new Promise((res,rej)=>{let n=ps.length,done=false;ps.forEach(p=>p.then(v=>{if(!done){done=true;res(v)}},()=>{if(!--n&&!done)rej()}))})}
+function syncTime(f){if(syncing)return;syncing=true;firstOk(SRCS.map(getOne)).then(ms=>{baseU=ms;baseP=performance.now();baseD=Date.now();synced=true;syncing=false;last='';if(opened)tick()},()=>{syncing=false;if(f&&!synced){baseU=Date.now();baseP=performance.now();baseD=baseU}})}
+function ymd(s,e){let y=gy(e)-gy(s),m=gm(e)-gm(s),d=gd(e)-gd(s);if(d<0){m--;d+=dim(gy(e),gm(e)-1)}if(m<0){y--;m+=12}return{y,m,d}}
 const yt=(s,e)=>{if(db(s,e)<=0)return'今天开始';const t=ymd(s,e);return(t.y?t.y+'年':'')+(t.m?t.m+'个月':'')+(t.d?t.d+'天':'')};
-function cu(e,to,d=1800){const s=performance.now(),f=t=>{const p=Math.min(1,(t-s)/d);e.textContent=fm(Math.floor(to*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function cu(e,to,d=1600){const s=performance.now(),f=t=>{const p=Math.min(1,(t-s)/d);e.textContent=fm(Math.floor(to*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function sd(id,v){const e=$(id);[...v].forEach((c,i)=>{const x=e.children[i];if(x.textContent!==c){x.textContent=c;x.classList.remove('f');void x.offsetWidth;x.classList.add('f')}})}
 function ring(id,p){const e=$(id);e.dataset.p=p;if(e.closest('.in'))e.style.strokeDashoffset=327*(1-Math.max(0,Math.min(1,p)))}
 C.p.forEach((p,i)=>{const b=$('av'+i);$('nm'+i).textContent=p.n;b.innerHTML='<span>'+p.n.charAt(0)+'</span>';if(!p.a)return;const im=new Image();im.alt=p.n;im.onload=()=>{b.innerHTML='';b.appendChild(im)};im.src=p.a});
 $('inames').textContent=C.p[0].n+' & '+C.p[1].n;$('since').textContent=fd(L);
-function daily(n,first){const ld=Math.max(0,db(L,n)),md=Math.max(0,db(M,n)),set=(id,v)=>first?cu($(id),v):$(id).textContent=fm(v);set('hd',ld);set('md',md);set('wk',Math.floor(ld/7));$('ymd').textContent=yt(L,n);
+function buildEv(td,ld){const ev=[[M,'初次相识','命运让我们相遇'],[L,'正式在一起','从此有了「我们」']],cy=gy(td),ly=gy(L);
+for(let y=ly+1;y<=Math.max(cy+3,ly+3);y++)ev.push([anv(y),`${y-ly} 周年纪念日`,'']);
+const ds=new Set();
+for(let k=100;k<=ld+400;k+=100)ds.add(k);
+const spk=Object.keys(SP).map(Number);
+spk.forEach(n=>{if(n<=ld+400)ds.add(n)});
+const nxSp=spk.find(n=>n>ld);if(nxSp)ds.add(nxSp);
+[...ds].sort((a,b)=>a-b).forEach(k=>ev.push([add(L,k),`在一起第 ${k} 天`,SP[k]||'']));
+ev.sort((a,b)=>a[0]-b[0]);return ev}
+function renderTL(td){const dn=allEv.filter(e=>e[0]<=td),up=allEv.filter(e=>e[0]>td).slice(0,3);
+let showDn=dn;if(!exp&&dn.length>6){const hd=dn.slice(0,2),tl=dn.slice(-4);showDn=[...hd,...tl.filter(x=>!hd.includes(x))]}
+const btn=$('more'),hidden=dn.length-showDn.length;
+if(dn.length>6){btn.classList.remove('hide');btn.textContent=exp?'收起历史足迹':`展开全部足迹（还有 ${hidden} 条）`}else btn.classList.add('hide');
+$('tl').innerHTML=showDn.concat(up).map(e=>{const l=db(td,e[0]),ok=l<=0,isUp=e===up[0];return`<li class="${ok?'ok':''}${isUp?' up':''}${l===0?' now':''}"><time>${fd(e[0])}</time><h4>${e[1]}</h4><p>${l===0?'就是今天 🎉'+(e[2]?' · '+e[2]:''):ok?(e[2]?e[2]+' · ':'')+`已过去 ${-l} 天`:(e[2]?e[2]+' · ':'')+`还有 ${l} 天`}</p></li>`}).join('')}
+function daily(b,first){const td=sod(b),ld=Math.max(0,db(L,td)),md=Math.max(0,db(M,td)),set=(id,v)=>first?cu($(id),v):$(id).textContent=fm(v);
+set('hd',ld);set('md',md);set('wk',Math.floor(ld/7));$('ymd').textContent=yt(L,td);
 $('tip').textContent=ld<7?'我们的爱刚刚开始，每一天都是新的惊喜':ld<30?'我们的爱正在成长，每一刻都值得珍惜':ld<100?'我们的爱越来越深，每一秒都充满甜蜜':ld<365?'我们的爱坚定不移，每一瞬都是永恒':'岁岁年年，朝朝暮暮，余生都是你';
-const td=sod(n);let y=td.getFullYear();if(anv(y)<td)y++;y=Math.max(y,L.getFullYear()+1);const na=anv(y),pa=anv(y-1),la=db(td,na),sa=db(pa,na)||1,ny=y-L.getFullYear();ring('r1',1-la/sa);$('a1').innerHTML=la?`${la}<small>天</small>`:'🎉';$('a1t').textContent=la?`距离 ${ny} 周年`:`${ny} 周年快乐`;$('a1d').textContent=fd(na);
+let y=gy(td);if(anv(y)<td)y++;y=Math.max(y,gy(L)+1);const na=anv(y),pa=anv(y-1),la=db(td,na),sa=db(pa,na)||1,ny=y-gy(L);
+ring('r1',1-la/sa);$('a1').innerHTML=la?`${la}<small>天</small>`:'🎉';$('a1t').textContent=la?`距离 ${ny} 周年`:`${ny} 周年快乐`;$('a1d').textContent=fd(na);
 if(ld>0&&ld%100===0){ring('r2',1);$('a2').innerHTML='🎉';$('a2t').textContent=`第 ${ld} 天快乐`;$('a2d').textContent=fd(td)}else{const tg=Math.max(100,Math.ceil(ld/100)*100),lh=tg-ld;ring('r2',(100-lh)/100);$('a2').innerHTML=`${lh}<small>天</small>`;$('a2t').textContent=`距离第 ${tg} 天`;$('a2d').textContent=fd(add(L,tg))}
-const ev=[[M,'初次相识','命运让我们相遇'],[L,'正式在一起','从此有了「我们」']];[100,200,300,500,520,1000,1314,1500,2000,2500,3000,3650,5200].forEach(k=>ev.push([add(L,k),`在一起第 ${k} 天`,{520:'我爱你',1314:'一生一世',5200:'我爱你一万遍'}[k]||'']));for(let i=1;i<=20;i++)ev.push([anv(L.getFullYear()+i),`${i} 周年纪念日`,'']);ev.sort((a,b)=>a[0]-b[0]);
-const dn=ev.filter(e=>e[0]<=td),up=ev.filter(e=>e[0]>td).slice(0,3);$('tl').innerHTML=dn.concat(up).map(e=>{const l=db(td,e[0]),ok=l<=0,nx=e===up[0];return`<li class="${ok?'ok':''}${nx?' nx':''}${l===0?' now':''}"><time>${fd(e[0])}</time><h4>${e[1]}</h4><p>${l===0?'就是今天 🎉':ok?(e[2]?e[2]+' · ':'')+`已过去 ${-l} 天`:`还有 ${l} 天`}</p></li>`}).join('')}
+allEv=buildEv(td,ld);
+renderTL(td)}
 let last='',started=false;
-function tick(){const n=new Date(),ms=n-sod(n),el=Math.max(0,n-L);sd('h',pad(Math.floor(ms/36e5)));sd('m',pad(Math.floor(ms%36e5/6e4)));sd('s',pad(Math.floor(ms%6e4/1e3)));$('hr').textContent=fm(Math.floor(el/36e5));$('bt').textContent=fm(Math.floor(el/1e3*1.25));const k=n.toDateString();if(k!==last){last=k;daily(n,!started);started=true}}
+function tick(){const dr=Math.abs((Date.now()-baseD)-(performance.now()-baseP));if(dr>15e3){baseD=Date.now();syncTime(1)}
+const b=nowB(),el=Math.max(0,b-L);
+sd('h',pad(Math.floor(el%D/36e5)));sd('m',pad(Math.floor(el%36e5/6e4)));sd('s',pad(Math.floor(el%6e4/1e3)));
+$('hr').textContent=fm(Math.floor(el/36e5));$('sc').textContent=fm(Math.floor(el/1e3));
+const k=fd(b);if(k!==last){last=k;daily(b,!started);started=true}}
 let qi=-1,qt,qa;
 function nq(){let i;do i=Math.floor(Math.random()*C.q.length);while(C.q.length>1&&i===qi);qi=i;const s=C.q[i],e=$('qt');let k=0;clearInterval(qt);e.textContent='';qt=setInterval(()=>{e.textContent=s.slice(0,++k);if(k>=s.length)clearInterval(qt)},110);clearTimeout(qa);qa=setTimeout(nq,12000)}
 const cv=$('sky'),cx=cv.getContext('2d'),pc=$('ph'),px=pc.getContext('2d'),CL=['255,107,157','196,113,245','255,182,193','255,214,165','255,154,118'];let W,H,dpr,PW=0,stars=[],hearts=[],sparks=[],meteors=[],PS=[];
@@ -166,12 +205,14 @@ if(Math.random()<.006&&meteors.length<2)meteors.push({x:Math.random()*W*.8+W*.2,
 for(const h of hearts){h.y-=h.v;h.x+=Math.sin(t*.001+h.w)*.35;if(h.y<-40){h.y=H+40;h.x=Math.random()*W}cx.globalAlpha=h.a;cx.fillStyle=`rgb(${h.c})`;hp(cx,h.x,h.y,h.s)}
 for(let i=sparks.length;i--;){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.vy*=.985;p.l-=.014;if(p.l<=0){sparks.splice(i,1);continue}cx.globalAlpha=p.l;cx.fillStyle=`rgb(${p.c})`;if(p.h)hp(cx,p.x,p.y,p.s);else{cx.beginPath();cx.arc(p.x,p.y,p.s/4,0,6.283);cx.fill()}}
 cx.globalAlpha=1;drawPH(t);if(!RM)requestAnimationFrame(loop)}
-rs();addEventListener('resize',rs);requestAnimationFrame(loop);
+rs();addEventListener('resize',rs);requestAnimationFrame(loop);syncTime();
 let opened=false;
-function open(){if(opened)return;opened=true;document.body.classList.add('open');const it=$('intro');it.classList.add('out');setTimeout(()=>it.remove(),1200);tick();setInterval(tick,1000);setTimeout(nq,1200);
+function open(){if(opened)return;opened=true;document.body.classList.add('open');const it=$('intro');it.classList.add('out');setTimeout(()=>it.remove(),1200);tick();setInterval(tick,1000);setInterval(syncTime,6e5);setTimeout(nq,1200);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.rf').forEach(r=>r.dataset.p&&ring(r.id,+r.dataset.p));io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}
 addEventListener('pointerdown',e=>{boom(e.clientX,e.clientY);open()});addEventListener('keydown',open);
 $('qw').addEventListener('click',nq);
+$('more').addEventListener('click',e=>{e.stopPropagation();exp=!exp;renderTL(sod(nowB()))});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opened)syncTime()});
 if(matchMedia('(hover:hover)').matches&&!RM){const tw=$('tw');addEventListener('pointermove',e=>{if(!opened)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;tw.style.transform=`perspective(1200px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`})}
 </script>
 </body>
